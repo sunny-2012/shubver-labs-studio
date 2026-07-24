@@ -1,24 +1,64 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Navbar } from "@/components/site/Navbar";
+import { Hero } from "@/components/site/Hero";
+import { SectionPlaceholder } from "@/components/site/SectionPlaceholder";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "ShubVer Labs — Premium websites for growing businesses" },
+      {
+        name: "description",
+        content:
+          "ShubVer Labs is a digital studio that understands your business before building your website. Personalized websites for restaurants, gyms, clinics, real estate & more.",
+      },
+      {
+        property: "og:title",
+        content: "ShubVer Labs — Premium websites for growing businesses",
+      },
+      {
+        property: "og:description",
+        content:
+          "We understand businesses before we build websites. A studio by Shubham Vernela.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
+    <main className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <Hero />
+      <SectionPlaceholder
+        id="work"
+        eyebrow="Selected Work"
+        title="Websites built around real business goals."
       />
-    </div>
+      <SectionPlaceholder
+        id="services"
+        eyebrow="Services"
+        title="Strategy, design and engineering — under one roof."
+      />
+      <SectionPlaceholder
+        id="about"
+        eyebrow="About"
+        title="A studio led by Shubham Vernela."
+      />
+      <SectionPlaceholder
+        id="contact"
+        eyebrow="Contact"
+        title="Let's build something your customers remember."
+      />
+      <footer className="border-t border-white/5 py-10">
+        <div className="container-page flex flex-col items-center justify-between gap-3 text-xs text-foreground/40 md:flex-row">
+          <span>© {new Date().getFullYear()} ShubVer Labs. All rights reserved.</span>
+          <span>Crafted by Shubham Vernela</span>
+        </div>
+      </footer>
+    </main>
   );
 }
