@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "We understand businesses before we build websites. A studio by Shubham Vernela.",
+          "ShubVer Labs is a digital studio that understands your business before building your website. Personalized websites for restaurants, gyms, clinics, real estate & more.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
