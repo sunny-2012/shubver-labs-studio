@@ -1,6 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Navbar } from "@/components/site/Navbar";
 import { Hero } from "@/components/site/Hero";
+import { Philosophy } from "@/components/site/Philosophy";
+import { About } from "@/components/site/About";
+import { Services } from "@/components/site/Services";
+import { WhyUs } from "@/components/site/WhyUs";
 import { SectionPlaceholder } from "@/components/site/SectionPlaceholder";
 
 export const Route = createFileRoute("/")({
@@ -33,21 +37,15 @@ function Index() {
     <main className="min-h-screen bg-background text-foreground">
       <Navbar />
       <Hero />
+      <Philosophy />
       <SectionPlaceholder
         id="work"
         eyebrow="Selected Work"
         title="Websites built around real business goals."
       />
-      <SectionPlaceholder
-        id="services"
-        eyebrow="Services"
-        title="Strategy, design and engineering — under one roof."
-      />
-      <SectionPlaceholder
-        id="about"
-        eyebrow="About"
-        title="A studio led by Shubham Vernela."
-      />
+      <Services />
+      <About />
+      <WhyUs />
       <SectionPlaceholder
         id="contact"
         eyebrow="Contact"
