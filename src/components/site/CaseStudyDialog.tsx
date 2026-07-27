@@ -89,7 +89,7 @@ export function CaseStudyDialog({
             </div>
 
             <div className="px-6 pb-10 md:px-10">
-              <DialogHeader className="-mt-12 space-y-3 text-left">
+              <DialogHeader className="-mt-6 space-y-3 text-left">
                 <span className="w-fit rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-primary">
                   {project.tag}
                 </span>
