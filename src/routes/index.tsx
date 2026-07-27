@@ -5,6 +5,7 @@ import { Philosophy } from "@/components/site/Philosophy";
 import { About } from "@/components/site/About";
 import { Services } from "@/components/site/Services";
 import { WhyUs } from "@/components/site/WhyUs";
+import { Portfolio } from "@/components/site/Portfolio";
 import { SectionPlaceholder } from "@/components/site/SectionPlaceholder";
 
 export const Route = createFileRoute("/")({
@@ -38,11 +39,7 @@ function Index() {
       <Navbar />
       <Hero />
       <Philosophy />
-      <SectionPlaceholder
-        id="work"
-        eyebrow="Selected Work"
-        title="Websites built around real business goals."
-      />
+      <Portfolio />
       <Services />
       <About />
       <WhyUs />
