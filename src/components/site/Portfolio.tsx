@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { FILTERS, PROJECTS, type FilterId, type Project } from "./portfolio-data";
 import { CaseStudyDialog } from "./CaseStudyDialog";
+import { Reveal } from "./Reveal";
 
 export function Portfolio() {
   const [active, setActive] = useState<FilterId>("all");
@@ -38,7 +39,7 @@ export function Portfolio() {
                 type="button"
                 onClick={() => setActive(f.id)}
                 aria-pressed={isActive}
-                className={`rounded-full border px-4 py-2 text-xs font-medium tracking-wide transition-all duration-300 md:text-sm ${
+                className={`rounded-full border px-4 py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 text-xs font-medium tracking-wide transition-all duration-300 md:text-sm ${
                   isActive
                     ? "border-primary/50 bg-primary/15 text-primary shadow-[0_0_30px_-12px_var(--color-primary)]"
                     : "border-white/10 bg-white/[0.03] text-foreground/60 hover:border-primary/30 hover:text-foreground"
@@ -51,10 +52,12 @@ export function Portfolio() {
         </div>
 
         <div className="mt-12 grid gap-7 sm:grid-cols-2">
-          {visible.map((p) => (
-            <article
+          {visible.map((p, i) => (
+            <Reveal
               key={p.id}
-              className="glass-card animate-rise group relative flex flex-col overflow-hidden rounded-3xl transition-all duration-500 hover:-translate-y-2 hover:border-primary/25 hover:shadow-[0_36px_80px_-40px_var(--color-primary)]"
+              as="article"
+              delay={(i % 3) as 0 | 1 | 2}
+              className="glass-card group relative flex flex-col overflow-hidden rounded-3xl transition-all duration-[600ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-2 hover:border-primary/35 hover:shadow-[0_40px_90px_-42px_var(--color-primary),0_0_0_1px_color-mix(in_oklab,var(--color-primary)_22%,transparent)] focus-within:border-primary/35"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -63,7 +66,7 @@ export function Portfolio() {
                   loading="lazy"
                   width={1200}
                   height={800}
-                  className="aspect-[16/10] w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.06]"
+                  className="aspect-[16/10] w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.045]"
                 />
                 <div
                   aria-hidden
@@ -99,7 +102,7 @@ export function Portfolio() {
                 <button
                   type="button"
                   onClick={() => setSelected(p)}
-                  className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary transition-all duration-300 hover:bg-primary/20 hover:shadow-[0_0_36px_-10px_var(--color-primary)]"
+                  className="mt-7 inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:scale-[1.03] hover:border-primary/50 hover:bg-primary/20 hover:shadow-[0_0_36px_-10px_var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
                 >
                   View Case Study
                   <ArrowUpRight
@@ -114,7 +117,7 @@ export function Portfolio() {
                 aria-hidden
                 className="pointer-events-none absolute inset-x-7 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-primary/50 to-transparent transition-transform duration-500 group-hover:scale-x-100"
               />
-            </article>
+            </Reveal>
           ))}
         </div>
 

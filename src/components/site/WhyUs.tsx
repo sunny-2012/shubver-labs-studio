@@ -1,4 +1,5 @@
 import { Briefcase, Sparkles, MessageSquare, Handshake } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 const REASONS = [
   {
@@ -37,7 +38,7 @@ export function WhyUs() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {REASONS.map(({ icon: Icon, title, body }) => (
-            <article
+            <Reveal as="article"
               key={title}
               className="glass-card group relative overflow-hidden rounded-2xl p-6 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/25 hover:shadow-[0_28px_60px_-30px_var(--color-primary)]"
             >
@@ -48,7 +49,7 @@ export function WhyUs() {
               <p className="mt-2 text-sm leading-relaxed text-foreground/65">
                 {body}
               </p>
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>
