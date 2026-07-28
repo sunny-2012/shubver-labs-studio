@@ -1,5 +1,4 @@
 import {
-import { Reveal } from "./Reveal";
   Globe,
   Rocket,
   RefreshCw,
@@ -7,6 +6,7 @@ import { Reveal } from "./Reveal";
   Server,
   LifeBuoy,
 } from "lucide-react";
+import { Reveal } from "./Reveal";
 
 const SERVICES = [
   {
