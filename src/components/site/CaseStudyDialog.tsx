@@ -9,9 +9,6 @@ import {
   Images,
   Tag,
   Users,
-  Monitor,
-  Tablet,
-  Smartphone,
   Check,
 } from "lucide-react";
 import {
@@ -22,6 +19,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import type { Project } from "./portfolio-data";
+import { DevicePreview } from "./DevicePreview";
 
 const ICONS: Record<string, typeof Users> = {
   gallery: Images,
@@ -46,20 +44,17 @@ function Block({
   children: React.ReactNode;
 }) {
   return (
-    <section className="border-t border-white/5 pt-8">
-      <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-primary/80">
-        {step} — {title}
+    <section className="border-t border-white/5 pt-10">
+      <p className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.2em] text-primary/80">
+        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-[10px]">
+          {step}
+        </span>
+        {title}
       </p>
-      <div className="mt-4">{children}</div>
+      <div className="mt-5">{children}</div>
     </section>
   );
 }
-
-const DEVICES = [
-  { icon: Monitor, label: "Desktop", ratio: "aspect-[16/10]", width: "w-full" },
-  { icon: Tablet, label: "Tablet", ratio: "aspect-[3/4]", width: "w-2/3" },
-  { icon: Smartphone, label: "Mobile", ratio: "aspect-[9/16]", width: "w-1/3" },
-];
 
 export function CaseStudyDialog({
   project,
@@ -101,7 +96,7 @@ export function CaseStudyDialog({
                 </DialogDescription>
               </DialogHeader>
 
-              <div className="mt-10 space-y-8">
+              <div className="mt-10 space-y-10">
                 <Block step="01" title="Business Challenge">
                   <p className="text-sm leading-relaxed text-foreground/70 md:text-base">
                     {project.caseStudy.challenge}
@@ -145,28 +140,7 @@ export function CaseStudyDialog({
                 </Block>
 
                 <Block step="05" title="Responsive Preview">
-                  <div className="flex items-end justify-center gap-4 rounded-3xl border border-white/[0.07] bg-white/[0.02] p-5 md:gap-6 md:p-8">
-                    {DEVICES.map(({ icon: Icon, label, ratio, width }) => (
-                      <div key={label} className={`${width} text-center`}>
-                        <div
-                          className={`${ratio} overflow-hidden rounded-xl border border-white/10 shadow-[var(--shadow-soft)]`}
-                        >
-                          <img
-                            src={project.image}
-                            alt={`${project.name} ${label.toLowerCase()} layout preview`}
-                            loading="lazy"
-                            width={1200}
-                            height={800}
-                            className="h-full w-full object-cover object-top"
-                          />
-                        </div>
-                        <p className="mt-3 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.16em] text-foreground/45">
-                          <Icon size={13} strokeWidth={1.6} />
-                          {label}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
+                  <DevicePreview image={project.image} name={project.name} />
                 </Block>
 
                 <Block step="06" title="Technology Used">
@@ -174,7 +148,7 @@ export function CaseStudyDialog({
                     {project.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs text-foreground/70 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                        className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-1.5 text-xs text-foreground/70 transition-all duration-300 hover:-translate-y-0.5 hover:scale-[1.04] hover:border-primary/40 hover:bg-primary/10 hover:text-primary hover:shadow-[0_10px_30px_-16px_var(--color-primary)]"
                       >
                         {t}
                       </span>
@@ -187,7 +161,7 @@ export function CaseStudyDialog({
                     {project.caseStudy.outcomes.map((o) => (
                       <li
                         key={o}
-                        className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3 text-sm text-foreground/75"
+                        className="flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 text-sm text-foreground/75 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/25 hover:bg-primary/[0.06]"
                       >
                         <Check size={15} strokeWidth={2} className="shrink-0 text-primary" />
                         {o}
