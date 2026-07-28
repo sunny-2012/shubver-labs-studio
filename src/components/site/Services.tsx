@@ -1,4 +1,5 @@
 import {
+import { Reveal } from "./Reveal";
   Globe,
   Rocket,
   RefreshCw,
@@ -61,7 +62,7 @@ export function Services() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {SERVICES.map(({ icon: Icon, title, body }) => (
-            <article
+            <Reveal as="article"
               key={title}
               className="glass-card group relative overflow-hidden rounded-2xl p-7 transition-all duration-500 hover:-translate-y-1.5 hover:border-primary/25 hover:shadow-[0_28px_60px_-30px_var(--color-primary)]"
             >
@@ -78,7 +79,7 @@ export function Services() {
                 aria-hidden
                 className="pointer-events-none absolute inset-x-6 bottom-0 h-px origin-left scale-x-0 bg-gradient-to-r from-transparent via-primary/50 to-transparent transition-transform duration-500 group-hover:scale-x-100"
               />
-            </article>
+            </Reveal>
           ))}
         </div>
       </div>
