@@ -1,5 +1,6 @@
-import { User, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
+import { FounderPortrait } from "./FounderPortrait";
 
 const BADGES = ["Business Focused", "Personalized Solutions", "Continuous Learning"];
 
