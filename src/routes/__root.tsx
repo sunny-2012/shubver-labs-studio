@@ -14,23 +14,39 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="text-7xl font-bold text-foreground">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-          >
-            Go home
-          </Link>
+    <main className="relative flex min-h-dvh items-center justify-center bg-background px-6 text-foreground">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-1/3 h-[420px] w-[520px] -translate-x-1/2 rounded-full bg-primary/[0.07] blur-[140px]"
+      />
+      <div className="relative max-w-lg text-center">
+        <div className="mx-auto flex w-fit items-center gap-2">
+          <span className="grid h-9 w-9 place-items-center rounded-md bg-primary font-[family-name:var(--font-display)] text-lg leading-none text-primary-foreground">
+            S
+          </span>
+          <span className="text-[15px] font-medium tracking-tight">
+            ShubVer <span className="text-muted-foreground">Labs</span>
+          </span>
         </div>
+
+        <p className="mt-12 text-xs font-medium uppercase tracking-[0.24em] text-primary/80">
+          Error 404
+        </p>
+        <h1 className="mt-5 font-[family-name:var(--font-display)] text-5xl leading-[1.05] tracking-tight md:text-6xl">
+          Page not <span className="italic text-primary">found.</span>
+        </h1>
+        <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-foreground/60">
+          The page you're looking for doesn't exist, but let's get you back on
+          track.
+        </p>
+        <Link
+          to="/"
+          className="mt-9 inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-14px_var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+        >
+          Back to Home <span aria-hidden>→</span>
+        </Link>
       </div>
-    </div>
+    </main>
   );
 }
 
@@ -83,16 +99,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:title", content: "ShubVer Labs — Premium websites for growing businesses" },
       { property: "og:description", content: "ShubVer Labs is a digital studio that understands your business before building your website. Personalized websites for restaurants, gyms, clinics, real estate & more." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "ShubVer Labs" },
+      { name: "theme-color", content: "#1A1F2B" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:site", content: "@Lovable" },
       { name: "twitter:title", content: "ShubVer Labs — Premium websites for growing businesses" },
       { name: "twitter:description", content: "ShubVer Labs is a digital studio that understands your business before building your website. Personalized websites for restaurants, gyms, clinics, real estate & more." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/209d027d-dded-40fd-80a4-36dd2f4f8beb/id-preview-634ea061--4bd8a161-96ce-41fa-a4c0-a21e5f0e2f06.lovable.app-1784909916886.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/209d027d-dded-40fd-80a4-36dd2f4f8beb/id-preview-634ea061--4bd8a161-96ce-41fa-a4c0-a21e5f0e2f06.lovable.app-1784909916886.png" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/favicon-32.png", type: "image/png", sizes: "32x32" },
+      { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      { rel: "manifest", href: "/site.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {

@@ -75,6 +75,9 @@ export function Portfolio() {
                 <span className="absolute left-5 top-5 rounded-full border border-primary/30 bg-[var(--background)]/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-primary backdrop-blur-md">
                   {p.tag}
                 </span>
+                <span className="absolute right-5 top-5 rounded-full border border-white/15 bg-[var(--background)]/70 px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-foreground/70 backdrop-blur-md">
+                  Concept Project
+                </span>
               </div>
 
               <div className="flex flex-1 flex-col p-7">

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shubver-labs-studio.lovable.app/sitemap.xml

@@ -1,5 +1,6 @@
-import { User, Quote } from "lucide-react";
+import { Quote } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
+import { FounderPortrait } from "./FounderPortrait";
 
 const BADGES = ["Business Focused", "Personalized Solutions", "Continuous Learning"];
 
@@ -19,27 +20,11 @@ export function About() {
       <div className="container-page grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
         {/* LEFT — portrait frame */}
         <div
-          className={`reveal ${visible ? "is-visible" : ""} relative mx-auto w-full max-w-md`}
+          className={`reveal ${visible ? "is-visible" : ""} relative w-full`}
         >
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-6 rounded-[2.5rem] bg-primary/10 blur-3xl"
-          />
-          <div className="about-frame relative aspect-[4/5] overflow-hidden rounded-[2rem] p-2 transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-1.5">
-            <div className="about-frame-inner relative h-full w-full overflow-hidden rounded-[1.6rem]">
-              <div className="absolute inset-0 grid place-items-center">
-                <div className="flex flex-col items-center gap-4 opacity-40">
-                  <div className="about-avatar grid h-20 w-20 place-items-center rounded-full">
-                    <User size={36} strokeWidth={1.2} />
-                  </div>
-                  <span className="text-xs uppercase tracking-[0.24em]">
-                    Portrait
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <FounderPortrait />
         </div>
+
 
         {/* RIGHT */}
         <div
