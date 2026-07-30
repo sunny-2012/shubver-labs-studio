@@ -1,5 +1,8 @@
 import { useId, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, Send } from "lucide-react";
+
+import { supabase } from "@/integrations/supabase/client";
+
 
 type StepKind = "options" | "textarea" | "details";
 
@@ -117,6 +120,7 @@ export function DiscoveryForm() {
   const [details, setDetails] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const current = STEPS[step];
   const progress = ((step + (submitted ? 1 : 0)) / STEPS.length) * 100;
@@ -136,7 +140,38 @@ export function DiscoveryForm() {
     return Boolean((answers[current.id] ?? "").trim());
   };
 
+  const submit = async () => {
+    setSubmitting(true);
+    const { error: insertError } = await supabase
+      .from("business_discovery")
+      .insert({
+        business_type: answers.businessType ?? null,
+        has_website: answers.hasWebsite ?? null,
+        primary_goal: answers.goal ?? null,
+        timeline: answers.timeline ?? null,
+        message: answers.story ?? null,
+        budget: answers.budget ?? null,
+        referral_source: answers.source ?? null,
+        full_name: details.fullName?.trim() ?? null,
+        business_name: details.businessName?.trim() ?? null,
+        email: details.email?.trim() ?? null,
+        phone: details.phone?.trim() ?? null,
+        whatsapp: details.whatsapp?.trim() || null,
+      });
+    setSubmitting(false);
+
+    if (insertError) {
+      console.error(insertError);
+      setError(
+        "We couldn't send your details just now. Please try again in a moment.",
+      );
+      return;
+    }
+    setSubmitted(true);
+  };
+
   const next = () => {
+    if (submitting) return;
     if (!canAdvance()) {
       setError(
         current.kind === "details"
@@ -147,11 +182,13 @@ export function DiscoveryForm() {
     }
     setError(null);
     if (step === STEPS.length - 1) {
-      setSubmitted(true);
+      void submit();
       return;
     }
     setStep((s) => s + 1);
   };
+
+
 
   if (submitted) {
     return (
@@ -308,14 +345,21 @@ export function DiscoveryForm() {
 
         <button
           type="submit"
-          className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-14px_var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
+          disabled={submitting}
+          aria-busy={submitting}
+          className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-medium text-primary-foreground transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-0.5 hover:shadow-[0_16px_40px_-14px_var(--color-primary)] disabled:pointer-events-none disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--background)]"
         >
           {step === STEPS.length - 1 ? (
             <>
-              Let's Discuss Your Business
-              <Send size={15} strokeWidth={1.8} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              {submitting ? "Sending…" : "Let's Discuss Your Business"}
+              {submitting ? (
+                <Loader2 size={15} strokeWidth={1.8} aria-hidden className="animate-spin" />
+              ) : (
+                <Send size={15} strokeWidth={1.8} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
+              )}
             </>
           ) : (
+
             <>
               Continue
               <ArrowRight size={15} strokeWidth={1.8} aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5" />
