@@ -1,6 +1,6 @@
 import { createClient } from "@supabase/supabase-js";
 
-import type { Database } from "./types";
+import type { Database } from "./database.types";
 
 // Publishable (anon) key — safe to expose in the browser. RLS protects the data.
 const SUPABASE_URL =

@@ -1,0 +1,40 @@
+// Types for the existing "ShubVer Labs CRM" Supabase project.
+// Schema is owned by the database — do not change it from the app.
+
+export interface BusinessDiscoveryRow {
+  id: string;
+  created_at: string;
+  business_type: string | null;
+  has_website: string | null;
+  primary_goal: string | null;
+  timeline: string | null;
+  message: string | null;
+  budget: string | null;
+  referral_source: string | null;
+  full_name: string | null;
+  business_name: string | null;
+  email: string | null;
+  phone: string | null;
+  whatsapp: string | null;
+}
+
+export type BusinessDiscoveryInsert = Partial<
+  Omit<BusinessDiscoveryRow, "id" | "created_at">
+>;
+
+export interface Database {
+  public: {
+    Tables: {
+      business_discovery: {
+        Row: BusinessDiscoveryRow;
+        Insert: BusinessDiscoveryInsert;
+        Update: BusinessDiscoveryInsert;
+        Relationships: [];
+      };
+    };
+    Views: Record<string, never>;
+    Functions: Record<string, never>;
+    Enums: Record<string, never>;
+    CompositeTypes: Record<string, never>;
+  };
+}
