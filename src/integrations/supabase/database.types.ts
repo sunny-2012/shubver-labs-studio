@@ -18,9 +18,22 @@ export interface BusinessDiscoveryRow {
   whatsapp: string | null;
 }
 
-export type BusinessDiscoveryInsert = Partial<
-  Omit<BusinessDiscoveryRow, "id" | "created_at">
->;
+export interface BusinessDiscoveryInsert {
+  id?: string;
+  created_at?: string;
+  business_type?: string | null;
+  has_website?: string | null;
+  primary_goal?: string | null;
+  timeline?: string | null;
+  message?: string | null;
+  budget?: string | null;
+  referral_source?: string | null;
+  full_name?: string | null;
+  business_name?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  whatsapp?: string | null;
+}
 
 export interface Database {
   public: {
