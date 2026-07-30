@@ -1,5 +1,8 @@
 import { useId, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, Send } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Loader2, Send } from "lucide-react";
+
+import { supabase } from "@/integrations/supabase/client";
+
 
 type StepKind = "options" | "textarea" | "details";
 
@@ -117,6 +120,7 @@ export function DiscoveryForm() {
   const [details, setDetails] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const current = STEPS[step];
   const progress = ((step + (submitted ? 1 : 0)) / STEPS.length) * 100;
@@ -136,7 +140,38 @@ export function DiscoveryForm() {
     return Boolean((answers[current.id] ?? "").trim());
   };
 
+  const submit = async () => {
+    setSubmitting(true);
+    const { error: insertError } = await supabase
+      .from("business_discovery")
+      .insert({
+        business_type: answers.businessType ?? null,
+        has_website: answers.hasWebsite ?? null,
+        primary_goal: answers.goal ?? null,
+        timeline: answers.timeline ?? null,
+        message: answers.story ?? null,
+        budget: answers.budget ?? null,
+        referral_source: answers.source ?? null,
+        full_name: details.fullName?.trim() ?? null,
+        business_name: details.businessName?.trim() ?? null,
+        email: details.email?.trim() ?? null,
+        phone: details.phone?.trim() ?? null,
+        whatsapp: details.whatsapp?.trim() || null,
+      });
+    setSubmitting(false);
+
+    if (insertError) {
+      console.error(insertError);
+      setError(
+        "We couldn't send your details just now. Please try again in a moment.",
+      );
+      return;
+    }
+    setSubmitted(true);
+  };
+
   const next = () => {
+    if (submitting) return;
     if (!canAdvance()) {
       setError(
         current.kind === "details"
@@ -147,11 +182,13 @@ export function DiscoveryForm() {
     }
     setError(null);
     if (step === STEPS.length - 1) {
-      setSubmitted(true);
+      void submit();
       return;
     }
     setStep((s) => s + 1);
   };
+
+
 
   if (submitted) {
     return (
