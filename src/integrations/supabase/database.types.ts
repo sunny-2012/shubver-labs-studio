@@ -1,7 +1,7 @@
 // Types for the existing "ShubVer Labs CRM" Supabase project.
 // Schema is owned by the database — do not change it from the app.
 
-export interface BusinessDiscoveryRow {
+export type BusinessDiscoveryRow = {
   id: string;
   created_at: string;
   business_type: string | null;
@@ -18,7 +18,7 @@ export interface BusinessDiscoveryRow {
   whatsapp: string | null;
 }
 
-export interface BusinessDiscoveryInsert {
+export type BusinessDiscoveryInsert = {
   id?: string;
   created_at?: string;
   business_type?: string | null;
@@ -35,7 +35,7 @@ export interface BusinessDiscoveryInsert {
   whatsapp?: string | null;
 }
 
-export interface Database {
+export type Database = {
   public: {
     Tables: {
       business_discovery: {
