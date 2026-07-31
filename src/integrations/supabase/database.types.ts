@@ -16,6 +16,8 @@ export type BusinessDiscoveryRow = {
   email: string | null;
   phone: string | null;
   whatsapp: string | null;
+  status: string | null;
+  notes: string | null;
 }
 
 export type BusinessDiscoveryInsert = {
@@ -33,6 +35,8 @@ export type BusinessDiscoveryInsert = {
   email?: string | null;
   phone?: string | null;
   whatsapp?: string | null;
+  status?: string | null;
+  notes?: string | null;
 }
 
 export type Database = {
