@@ -174,10 +174,11 @@ export function DiscoveryForm() {
         raw: insertError,
       });
       setError(
-        "We couldn't send your details just now. Please try again in a moment.",
+        `We couldn't send your details just now (${insertError.code ?? status}). Please try again in a moment.`,
       );
       return;
     }
+    console.info("[DiscoveryForm] inserted row", data);
     setSubmitted(true);
   };
 
