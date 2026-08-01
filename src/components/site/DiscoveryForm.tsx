@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Send } from "lucide-react";
 
-import { supabase } from "@/integrations/supabase/client";
+import { supabasePublic } from "@/integrations/supabase/public-client";
 
 
 type StepKind = "options" | "textarea" | "details";
@@ -142,26 +142,37 @@ export function DiscoveryForm() {
 
   const submit = async () => {
     setSubmitting(true);
-    const { error: insertError } = await supabase
+    const payload = {
+      business_type: answers.businessType ?? null,
+      has_website: answers.hasWebsite ?? null,
+      primary_goal: answers.goal ?? null,
+      timeline: answers.timeline ?? null,
+      message: answers.story ?? null,
+      budget: answers.budget ?? null,
+      referral_source: answers.source ?? null,
+      full_name: details.fullName?.trim() ?? null,
+      business_name: details.businessName?.trim() ?? null,
+      email: details.email?.trim() ?? null,
+      phone: details.phone?.trim() ?? null,
+      whatsapp: details.whatsapp?.trim() || null,
+    };
+    console.info("[DiscoveryForm] insert payload", payload);
+
+    const { data, error: insertError, status } = await supabasePublic
       .from("business_discovery")
-      .insert({
-        business_type: answers.businessType ?? null,
-        has_website: answers.hasWebsite ?? null,
-        primary_goal: answers.goal ?? null,
-        timeline: answers.timeline ?? null,
-        message: answers.story ?? null,
-        budget: answers.budget ?? null,
-        referral_source: answers.source ?? null,
-        full_name: details.fullName?.trim() ?? null,
-        business_name: details.businessName?.trim() ?? null,
-        email: details.email?.trim() ?? null,
-        phone: details.phone?.trim() ?? null,
-        whatsapp: details.whatsapp?.trim() || null,
-      });
+      .insert(payload)
+      .select();
     setSubmitting(false);
 
     if (insertError) {
-      console.error(insertError);
+      console.error("[DiscoveryForm] supabase error", {
+        status,
+        code: insertError.code,
+        message: insertError.message,
+        details: insertError.details,
+        hint: insertError.hint,
+        raw: insertError,
+      });
       setError(
         "We couldn't send your details just now. Please try again in a moment.",
       );
