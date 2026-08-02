@@ -158,10 +158,9 @@ export function DiscoveryForm() {
     };
     console.info("[DiscoveryForm] insert payload", payload);
 
-    const { data, error: insertError, status } = await supabasePublic
+    const { error: insertError, status } = await supabasePublic
       .from("business_discovery")
-      .insert(payload)
-      .select();
+      .insert([payload]);
     setSubmitting(false);
 
     if (insertError) {
@@ -178,7 +177,7 @@ export function DiscoveryForm() {
       );
       return;
     }
-    console.info("[DiscoveryForm] inserted row", data);
+
     setSubmitted(true);
   };
 
