@@ -274,8 +274,13 @@ function AdminPage() {
                         aria-label={`Status for ${lead.full_name ?? "lead"}`}
                         value={statusOf(lead.status)}
                         onChange={(e) => void changeStatus(lead, e.target.value)}
-                        className={`rounded-full border px-3 py-1.5 text-xs transition-colors duration-300 focus:outline-none ${STATUS_STYLES[statusOf(lead.status)]}`}
+                        className={`rounded-full border px-3 py-1.5 text-xs transition-colors duration-300 focus:outline-none ${STATUS_STYLES[statusOf(lead.status)] ?? "border-white/10 bg-white/[0.03] text-foreground/70"}`}
                       >
+                        {(STATUSES as readonly string[]).includes(statusOf(lead.status)) ? null : (
+                          <option value={statusOf(lead.status)} className="bg-[#1A1F2B] text-foreground">
+                            {statusOf(lead.status)}
+                          </option>
+                        )}
                         {STATUSES.map((s) => (
                           <option key={s} value={s} className="bg-[#1A1F2B] text-foreground">
                             {s}
