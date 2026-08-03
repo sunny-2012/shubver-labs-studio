@@ -128,7 +128,16 @@ function AdminPage() {
       return;
     }
 
-    updateLead((data as BusinessDiscoveryRow | null) ?? { ...lead, status });
+    const updated = data as BusinessDiscoveryRow | null;
+    if (!updated) {
+      console.error("[CRM] status update affected 0 rows", { id: lead.id, status });
+      toast.error("Status not saved", {
+        description: "The database rejected the update (no row returned). Check update permissions.",
+      });
+      updateLead({ ...lead, status: previous });
+      return;
+    }
+    updateLead(updated);
     toast.success(`Status set to ${status}`);
   };
 
