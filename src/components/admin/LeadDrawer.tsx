@@ -40,25 +40,36 @@ export function LeadDrawer({ lead, onClose, onUpdated }: Props) {
 
   const saveNotes = async () => {
     setSaving(true);
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from("business_discovery")
       .update({ notes })
-      .eq("id", lead.id);
+      .eq("id", lead.id)
+      .select()
+      .maybeSingle();
     setSaving(false);
-    if (!error) {
-      setSaved(true);
-      onUpdated({ ...lead, notes });
+    if (error) {
+      console.error("[CRM] notes update failed", error);
+      toast.error("Couldn't save notes", { description: error.message });
+      return;
     }
+    setSaved(true);
+    onUpdated((data as BusinessDiscoveryRow | null) ?? { ...lead, notes });
   };
 
   const changeStatus = async (status: string) => {
-    const previous = lead.status;
-    onUpdated({ ...lead, status });
-    const { error } = await supabase
+    const { data, error } = await supabase
       .from("business_discovery")
       .update({ status })
-      .eq("id", lead.id);
-    if (error) onUpdated({ ...lead, status: previous });
+      .eq("id", lead.id)
+      .select()
+      .maybeSingle();
+    if (error) {
+      console.error("[CRM] status update failed", error);
+      toast.error("Couldn't update status", { description: error.message });
+      return;
+    }
+    onUpdated((data as BusinessDiscoveryRow | null) ?? { ...lead, status });
+    toast.success(`Status set to ${status}`);
   };
 
   const current = statusOf(lead.status);
