@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { LogOut, RefreshCw, Search } from "lucide-react";
+import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
 import type { BusinessDiscoveryRow } from "@/integrations/supabase/database.types";
@@ -100,7 +101,8 @@ function AdminPage() {
   const stats = useMemo(() => {
     const counts: Record<string, number> = Object.fromEntries(STATUSES.map((s) => [s, 0]));
     leads.forEach((l) => {
-      counts[statusOf(l.status)] += 1;
+      const s = statusOf(l.status);
+      if (s in counts) counts[s] += 1;
     });
     return [{ label: "Total Leads", value: leads.length }, ...STATUSES.map((s) => ({ label: s === "New" ? "New Leads" : s, value: counts[s] }))];
   }, [leads]);
@@ -112,12 +114,31 @@ function AdminPage() {
 
   const changeStatus = async (lead: BusinessDiscoveryRow, status: string) => {
     const previous = lead.status;
-    updateLead({ ...lead, status });
-    const { error: updateError } = await supabase
+    const { data, error: updateError } = await supabase
       .from("business_discovery")
       .update({ status })
-      .eq("id", lead.id);
-    if (updateError) updateLead({ ...lead, status: previous });
+      .eq("id", lead.id)
+      .select()
+      .maybeSingle();
+
+    if (updateError) {
+      console.error("[CRM] status update failed", updateError);
+      toast.error("Couldn't update status", { description: updateError.message });
+      updateLead({ ...lead, status: previous });
+      return;
+    }
+
+    const updated = data as BusinessDiscoveryRow | null;
+    if (!updated) {
+      console.error("[CRM] status update affected 0 rows", { id: lead.id, status });
+      toast.error("Status not saved", {
+        description: "The database rejected the update (no row returned). Check update permissions.",
+      });
+      updateLead({ ...lead, status: previous });
+      return;
+    }
+    updateLead(updated);
+    toast.success(`Status set to ${status}`);
   };
 
   const signOut = async () => {
@@ -263,8 +284,13 @@ function AdminPage() {
                         aria-label={`Status for ${lead.full_name ?? "lead"}`}
                         value={statusOf(lead.status)}
                         onChange={(e) => void changeStatus(lead, e.target.value)}
-                        className={`rounded-full border px-3 py-1.5 text-xs transition-colors duration-300 focus:outline-none ${STATUS_STYLES[statusOf(lead.status)]}`}
+                        className={`rounded-full border px-3 py-1.5 text-xs transition-colors duration-300 focus:outline-none ${STATUS_STYLES[statusOf(lead.status)] ?? "border-white/10 bg-white/[0.03] text-foreground/70"}`}
                       >
+                        {(STATUSES as readonly string[]).includes(statusOf(lead.status)) ? null : (
+                          <option value={statusOf(lead.status)} className="bg-[#1A1F2B] text-foreground">
+                            {statusOf(lead.status)}
+                          </option>
+                        )}
                         {STATUSES.map((s) => (
                           <option key={s} value={s} className="bg-[#1A1F2B] text-foreground">
                             {s}
