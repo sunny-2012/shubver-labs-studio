@@ -40,9 +40,9 @@ function AdminPage() {
 
   useEffect(() => {
     let active = true;
-    supabase.auth.getSession().then(({ data }) => {
+    supabase.auth.getUser().then(({ data, error: authError }) => {
       if (!active) return;
-      if (!data.session) {
+      if (authError || !data.user) {
         navigate({ to: "/login", replace: true });
         return;
       }
@@ -114,12 +114,21 @@ function AdminPage() {
 
   const changeStatus = async (lead: BusinessDiscoveryRow, status: string) => {
     const previous = lead.status;
-    const { data, error: updateError } = await supabase
+    const authResult = await supabase.auth.getUser();
+    console.info("[CRM] auth.getUser() before status update", authResult);
+
+    if (authResult.error || !authResult.data.user) {
+      console.error("[CRM] status update authentication failed", authResult.error);
+      toast.error("Your session has expired", { description: "Sign in again to update this lead." });
+      updateLead({ ...lead, status: previous });
+      navigate({ to: "/login", replace: true });
+      return;
+    }
+
+    const { error: updateError } = await supabase
       .from("business_discovery")
       .update({ status })
-      .eq("id", lead.id)
-      .select()
-      .maybeSingle();
+      .eq("id", lead.id);
 
     if (updateError) {
       console.error("[CRM] status update failed", updateError);
@@ -128,16 +137,7 @@ function AdminPage() {
       return;
     }
 
-    const updated = data as BusinessDiscoveryRow | null;
-    if (!updated) {
-      console.error("[CRM] status update affected 0 rows", { id: lead.id, status });
-      toast.error("Status not saved", {
-        description: "The database rejected the update (no row returned). Check update permissions.",
-      });
-      updateLead({ ...lead, status: previous });
-      return;
-    }
-    updateLead(updated);
+    updateLead({ ...lead, status });
     toast.success(`Status set to ${status}`);
   };
 
