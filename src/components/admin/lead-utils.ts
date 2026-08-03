@@ -18,9 +18,9 @@ export const STATUS_STYLES: Record<string, string> = {
   Lost: "border-rose-400/35 bg-rose-400/10 text-rose-300",
 };
 
+/** Returns the stored status verbatim. Falls back to "New" only when the DB value is empty. */
 export function statusOf(value: string | null | undefined): string {
-  const v = (value ?? "").trim();
-  return (STATUSES as readonly string[]).includes(v) ? v : "New";
+  return (value ?? "").trim() || "New";
 }
 
 export function formatDate(iso: string | null): string {
