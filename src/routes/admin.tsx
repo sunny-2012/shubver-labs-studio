@@ -112,12 +112,22 @@ function AdminPage() {
 
   const changeStatus = async (lead: BusinessDiscoveryRow, status: string) => {
     const previous = lead.status;
-    updateLead({ ...lead, status });
-    const { error: updateError } = await supabase
+    const { data, error: updateError } = await supabase
       .from("business_discovery")
       .update({ status })
-      .eq("id", lead.id);
-    if (updateError) updateLead({ ...lead, status: previous });
+      .eq("id", lead.id)
+      .select()
+      .maybeSingle();
+
+    if (updateError) {
+      console.error("[CRM] status update failed", updateError);
+      toast.error("Couldn't update status", { description: updateError.message });
+      updateLead({ ...lead, status: previous });
+      return;
+    }
+
+    updateLead((data as BusinessDiscoveryRow | null) ?? { ...lead, status });
+    toast.success(`Status set to ${status}`);
   };
 
   const signOut = async () => {
