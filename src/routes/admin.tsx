@@ -101,7 +101,8 @@ function AdminPage() {
   const stats = useMemo(() => {
     const counts: Record<string, number> = Object.fromEntries(STATUSES.map((s) => [s, 0]));
     leads.forEach((l) => {
-      counts[statusOf(l.status)] += 1;
+      const s = statusOf(l.status);
+      if (s in counts) counts[s] += 1;
     });
     return [{ label: "Total Leads", value: leads.length }, ...STATUSES.map((s) => ({ label: s === "New" ? "New Leads" : s, value: counts[s] }))];
   }, [leads]);
