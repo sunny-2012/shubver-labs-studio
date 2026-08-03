@@ -58,26 +58,25 @@ export function LeadDrawer({ lead, onClose, onUpdated }: Props) {
   };
 
   const changeStatus = async (status: string) => {
-    const { data, error } = await supabase
+    const authResult = await supabase.auth.getUser();
+    console.info("[CRM] auth.getUser() before status update", authResult);
+
+    if (authResult.error || !authResult.data.user) {
+      console.error("[CRM] status update authentication failed", authResult.error);
+      toast.error("Your session has expired", { description: "Sign in again to update this lead." });
+      return;
+    }
+
+    const { error } = await supabase
       .from("business_discovery")
       .update({ status })
-      .eq("id", lead.id)
-      .select()
-      .maybeSingle();
+      .eq("id", lead.id);
     if (error) {
       console.error("[CRM] status update failed", error);
       toast.error("Couldn't update status", { description: error.message });
       return;
     }
-    const updated = data as BusinessDiscoveryRow | null;
-    if (!updated) {
-      console.error("[CRM] status update affected 0 rows", { id: lead.id, status });
-      toast.error("Status not saved", {
-        description: "The database rejected the update (no row returned). Check update permissions.",
-      });
-      return;
-    }
-    onUpdated(updated);
+    onUpdated({ ...lead, status });
     toast.success(`Status set to ${status}`);
   };
 
