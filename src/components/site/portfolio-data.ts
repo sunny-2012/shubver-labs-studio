@@ -23,6 +23,7 @@ export type Project = {
   description: string;
   features: string[];
   tech: string[];
+  liveUrl: string;
   caseStudy: {
     challenge: string;
     research: string;
@@ -36,10 +37,11 @@ export const PROJECTS: Project[] = [
   {
     id: "little-garden",
     name: "Little Garden",
-    category: "Restaurant Website",
+    category: "Restaurant",
     tag: "Restaurant",
     filter: "restaurants",
     image: littleGardenImg,
+    liveUrl: "https://little-garden-y2r8.vercel.app/",
     description:
       "A modern website concept designed to help restaurants showcase their menu, attract new customers, and strengthen their online presence.",
     features: [
@@ -73,11 +75,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "fitcore",
-    name: "FitCore",
-    category: "Gym Website",
+    name: "Iron Forge Fitness",
+    category: "Gym & Fitness",
     tag: "Fitness",
     filter: "fitness",
     image: fitcoreImg,
+    liveUrl: "https://forge-fitness-demo-ten.vercel.app/",
     description:
       "A clean, energetic website concept for gyms focused on memberships, trainers, and class schedules.",
     features: ["Membership Plans", "Trainer Profiles", "Timetable", "Contact Form"],
@@ -105,11 +108,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "careplus",
-    name: "CarePlus",
-    category: "Clinic Website",
+    name: "Aurelia Care",
+    category: "Healthcare",
     tag: "Healthcare",
     filter: "healthcare",
     image: careplusImg,
+    liveUrl: "https://aurelia-care-demo.vercel.app/",
     description:
       "A professional healthcare website designed to build trust and simplify appointment booking.",
     features: ["Doctor Profiles", "Appointment Booking", "Services", "Google Maps"],
@@ -137,11 +141,12 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "urbannest",
-    name: "UrbanNest",
-    category: "Real Estate Website",
+    name: "Estara Realty",
+    category: "Real Estate",
     tag: "Real Estate",
     filter: "realestate",
     image: urbannestImg,
+    liveUrl: "https://estara-prime-showcase.vercel.app/",
     description:
       "A modern property showcase helping buyers discover homes through an intuitive browsing experience.",
     features: ["Property Listings", "Gallery", "Search Filters", "Contact Agent"],

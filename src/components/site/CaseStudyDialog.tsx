@@ -2,6 +2,7 @@ import {
   Calendar,
   Filter,
   Image as ImageIcon,
+  ArrowUpRight,
   Link2,
   LayoutList,
   Mail,
@@ -94,6 +95,15 @@ export function CaseStudyDialog({
                 <DialogDescription className="text-sm leading-relaxed text-foreground/65 md:text-base">
                   {project.category} — {project.description}
                 </DialogDescription>
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-5 py-2.5 text-sm font-medium text-primary transition-all duration-300 ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:scale-[1.03] hover:border-primary/50 hover:bg-primary/20 hover:shadow-[0_0_36px_-10px_var(--color-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--surface)]"
+                >
+                  View Project
+                  <ArrowUpRight size={16} strokeWidth={1.8} />
+                </a>
               </DialogHeader>
 
               <div className="mt-10 space-y-10">
