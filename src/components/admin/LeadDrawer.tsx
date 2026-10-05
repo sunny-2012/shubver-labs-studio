@@ -61,6 +61,22 @@ export function LeadDrawer({ lead, onClose, onUpdated, onDeleted }: Props) {
     onUpdated((data as BusinessDiscoveryRow | null) ?? { ...lead, notes });
   };
 
+  const deleteLead = async () => {
+    setDeleting(true);
+    const { error } = await supabase
+      .from("business_discovery")
+      .delete()
+      .eq("id", lead.id);
+    setDeleting(false);
+    if (error) {
+      console.error("[CRM] delete failed", error);
+      toast.error("Couldn't delete lead", { description: error.message });
+      return;
+    }
+    toast.success("Lead deleted");
+    onDeleted(lead.id);
+  };
+
   const changeStatus = async (status: string) => {
     const authResult = await supabase.auth.getUser();
     console.info("[CRM] auth.getUser() before status update", authResult);
