@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Loader2, X } from "lucide-react";
+import { Loader2, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -10,6 +10,7 @@ interface Props {
   lead: BusinessDiscoveryRow | null;
   onClose: () => void;
   onUpdated: (lead: BusinessDiscoveryRow) => void;
+  onDeleted: (id: string) => void;
 }
 
 function Field({ label, value }: { label: string; value: string | null }) {
@@ -21,14 +22,17 @@ function Field({ label, value }: { label: string; value: string | null }) {
   );
 }
 
-export function LeadDrawer({ lead, onClose, onUpdated }: Props) {
+export function LeadDrawer({ lead, onClose, onUpdated, onDeleted }: Props) {
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     setNotes(lead?.notes ?? "");
     setSaved(false);
+    setConfirmingDelete(false);
   }, [lead]);
 
   useEffect(() => {
