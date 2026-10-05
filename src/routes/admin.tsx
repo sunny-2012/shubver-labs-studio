@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { LogOut, RefreshCw, Search } from "lucide-react";
+import { Loader2, LogOut, RefreshCw, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -115,6 +115,26 @@ function AdminPage() {
   const deleteLead = (id: string) => {
     setLeads((prev) => prev.filter((l) => l.id !== id));
     setSelected(null);
+  };
+
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const deleteLeadFromTable = async (lead: BusinessDiscoveryRow) => {
+    setDeletingId(lead.id);
+    const { error: deleteError } = await supabase
+      .from("business_discovery")
+      .delete()
+      .eq("id", lead.id);
+    setDeletingId(null);
+    setConfirmingId(null);
+    if (deleteError) {
+      console.error("[CRM] delete failed", deleteError);
+      toast.error("Couldn't delete lead", { description: deleteError.message });
+      return;
+    }
+    toast.success("Lead deleted");
+    deleteLead(lead.id);
   };
 
   const changeStatus = async (lead: BusinessDiscoveryRow, status: string) => {
