@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { LogOut, RefreshCw, Search } from "lucide-react";
+import { Loader2, LogOut, RefreshCw, Search, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -115,6 +115,26 @@ function AdminPage() {
   const deleteLead = (id: string) => {
     setLeads((prev) => prev.filter((l) => l.id !== id));
     setSelected(null);
+  };
+
+  const [confirmingId, setConfirmingId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const deleteLeadFromTable = async (lead: BusinessDiscoveryRow) => {
+    setDeletingId(lead.id);
+    const { error: deleteError } = await supabase
+      .from("business_discovery")
+      .delete()
+      .eq("id", lead.id);
+    setDeletingId(null);
+    setConfirmingId(null);
+    if (deleteError) {
+      console.error("[CRM] delete failed", deleteError);
+      toast.error("Couldn't delete lead", { description: deleteError.message });
+      return;
+    }
+    toast.success("Lead deleted");
+    deleteLead(lead.id);
   };
 
   const changeStatus = async (lead: BusinessDiscoveryRow, status: string) => {
@@ -253,7 +273,7 @@ function AdminPage() {
             <table className="w-full min-w-[1100px] border-collapse text-left text-sm">
               <thead>
                 <tr className="border-b border-white/[0.07] text-[10px] uppercase tracking-[0.16em] text-foreground/45">
-                  {["Name", "Business", "Email", "Phone", "Business Type", "Timeline", "Budget", "Primary Goal", "Status", "Created"].map((h) => (
+                  {["Name", "Business", "Email", "Phone", "Business Type", "Timeline", "Budget", "Primary Goal", "Status", "Created", ""].map((h) => (
                     <th key={h} className="whitespace-nowrap px-5 py-4 font-medium">{h}</th>
                   ))}
                 </tr>
@@ -262,7 +282,7 @@ function AdminPage() {
                 {loading &&
                   Array.from({ length: 6 }).map((_, i) => (
                     <tr key={i} className="border-b border-white/[0.05]">
-                      {Array.from({ length: 10 }).map((__, j) => (
+                      {Array.from({ length: 11 }).map((__, j) => (
                         <td key={j} className="px-5 py-4">
                           <div className="h-3.5 w-full animate-pulse rounded bg-white/[0.06]" />
                         </td>
@@ -304,12 +324,45 @@ function AdminPage() {
                       </select>
                     </td>
                     <td className="whitespace-nowrap px-5 py-4 text-foreground/55">{formatDate(lead.created_at)}</td>
+                    <td className="px-5 py-4" onClick={(e) => e.stopPropagation()}>
+                      {confirmingId === lead.id ? (
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => void deleteLeadFromTable(lead)}
+                            disabled={deletingId === lead.id}
+                            className="inline-flex items-center gap-1.5 rounded-full bg-red-500 px-3 py-1.5 text-xs font-medium text-white transition-colors hover:bg-red-400 disabled:opacity-60"
+                          >
+                            {deletingId === lead.id && <Loader2 size={12} className="animate-spin" aria-hidden />}
+                            {deletingId === lead.id ? "Deleting…" : "Confirm"}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmingId(null)}
+                            disabled={deletingId === lead.id}
+                            className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-foreground/60 transition-colors hover:text-foreground"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => setConfirmingId(lead.id)}
+                          aria-label={`Delete ${lead.full_name ?? "lead"}`}
+                          title="Delete lead"
+                          className="grid h-8 w-8 place-items-center rounded-full border border-white/10 text-foreground/45 transition-all duration-300 hover:border-red-400/50 hover:bg-red-500/10 hover:text-red-300"
+                        >
+                          <Trash2 size={14} strokeWidth={1.8} aria-hidden />
+                        </button>
+                      )}
+                    </td>
                   </tr>
                 ))}
 
                 {!loading && filtered.length === 0 && (
                   <tr>
-                    <td colSpan={10} className="px-5 py-16 text-center text-sm text-foreground/50">
+                    <td colSpan={11} className="px-5 py-16 text-center text-sm text-foreground/50">
                       {error ? `Couldn't load leads: ${error}` : "No leads match your filters yet."}
                     </td>
                   </tr>
