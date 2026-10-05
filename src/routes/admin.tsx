@@ -324,7 +324,7 @@ function AdminPage() {
         </p>
       </div>
 
-      <LeadDrawer lead={selected} onClose={() => setSelected(null)} onUpdated={updateLead} />
+      <LeadDrawer lead={selected} onClose={() => setSelected(null)} onUpdated={updateLead} onDeleted={deleteLead} />
     </main>
   );
 }
