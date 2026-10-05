@@ -112,6 +112,11 @@ function AdminPage() {
     setSelected((prev) => (prev && prev.id === updated.id ? updated : prev));
   };
 
+  const deleteLead = (id: string) => {
+    setLeads((prev) => prev.filter((l) => l.id !== id));
+    setSelected(null);
+  };
+
   const changeStatus = async (lead: BusinessDiscoveryRow, status: string) => {
     const previous = lead.status;
     const authResult = await supabase.auth.getUser();
@@ -319,7 +324,7 @@ function AdminPage() {
         </p>
       </div>
 
-      <LeadDrawer lead={selected} onClose={() => setSelected(null)} onUpdated={updateLead} />
+      <LeadDrawer lead={selected} onClose={() => setSelected(null)} onUpdated={updateLead} onDeleted={deleteLead} />
     </main>
   );
 }

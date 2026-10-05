@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Loader2, X } from "lucide-react";
+import { Loader2, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -10,6 +10,7 @@ interface Props {
   lead: BusinessDiscoveryRow | null;
   onClose: () => void;
   onUpdated: (lead: BusinessDiscoveryRow) => void;
+  onDeleted: (id: string) => void;
 }
 
 function Field({ label, value }: { label: string; value: string | null }) {
@@ -21,14 +22,17 @@ function Field({ label, value }: { label: string; value: string | null }) {
   );
 }
 
-export function LeadDrawer({ lead, onClose, onUpdated }: Props) {
+export function LeadDrawer({ lead, onClose, onUpdated, onDeleted }: Props) {
   const [notes, setNotes] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     setNotes(lead?.notes ?? "");
     setSaved(false);
+    setConfirmingDelete(false);
   }, [lead]);
 
   useEffect(() => {
@@ -55,6 +59,22 @@ export function LeadDrawer({ lead, onClose, onUpdated }: Props) {
     }
     setSaved(true);
     onUpdated((data as BusinessDiscoveryRow | null) ?? { ...lead, notes });
+  };
+
+  const deleteLead = async () => {
+    setDeleting(true);
+    const { error } = await supabase
+      .from("business_discovery")
+      .delete()
+      .eq("id", lead.id);
+    setDeleting(false);
+    if (error) {
+      console.error("[CRM] delete failed", error);
+      toast.error("Couldn't delete lead", { description: error.message });
+      return;
+    }
+    toast.success("Lead deleted");
+    onDeleted(lead.id);
   };
 
   const changeStatus = async (status: string) => {
@@ -182,6 +202,42 @@ export function LeadDrawer({ lead, onClose, onUpdated }: Props) {
                 {saved ? "Notes saved" : ""}
               </span>
             </div>
+          </div>
+
+          <div className="rounded-2xl border border-red-500/20 bg-red-500/[0.04] p-4">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-red-300/70">Danger zone</p>
+            {confirmingDelete ? (
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <p className="w-full text-sm text-foreground/70">
+                  Delete this lead permanently? This can't be undone.
+                </p>
+                <button
+                  type="button"
+                  onClick={deleteLead}
+                  disabled={deleting}
+                  className="inline-flex items-center gap-2 rounded-full bg-red-500 px-5 py-2 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-red-400 disabled:opacity-60"
+                >
+                  {deleting && <Loader2 size={14} className="animate-spin" aria-hidden />}
+                  {deleting ? "Deleting…" : "Yes, delete"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmingDelete(false)}
+                  disabled={deleting}
+                  className="rounded-full border border-white/10 px-5 py-2 text-sm text-foreground/60 transition-colors hover:text-foreground"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmingDelete(true)}
+                className="mt-3 inline-flex items-center gap-2 rounded-full border border-red-500/30 px-5 py-2 text-sm text-red-300 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-400/60 hover:bg-red-500/10"
+              >
+                <Trash2 size={14} strokeWidth={1.8} aria-hidden /> Delete lead
+              </button>
+            )}
           </div>
         </div>
       </aside>
