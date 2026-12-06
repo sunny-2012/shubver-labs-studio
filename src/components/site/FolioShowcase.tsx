@@ -1,113 +1,60 @@
-import { useEffect, useRef, useState } from "react";
-import { ArrowDown, BookOpen } from "lucide-react";
-import { covers, sheetHeight, sheetImages, sheetWidth } from "./folio-covers";
-import type { mountFolioScene } from "./folio-scene";
+import { useState, type CSSProperties } from "react";
+import type { Project } from "./portfolio-data";
 import "./folio.css";
 
-export function FolioShowcase() {
-  const stage = useRef<HTMLElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
-  const [ready, setReady] = useState(false);
-  const [playing, setPlaying] = useState(true);
-  const scene = useRef<ReturnType<typeof mountFolioScene>>(undefined);
-
-  useEffect(() => {
-    if (!stage.current || !canvas.current) return;
-    const element = stage.current;
-    const surface = canvas.current;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let cancelled = false;
-
-    const observer = new IntersectionObserver(async ([entry]) => {
-      if (!entry.isIntersecting || reducedMotion.matches) return;
-      observer.disconnect();
-      try {
-        const { mountFolioScene } = await import("./folio-scene");
-        if (cancelled || reducedMotion.matches) return;
-        scene.current = mountFolioScene(
-          element,
-          surface,
-          () => setReady(true),
-          () => {
-            if (!cancelled) setReady(false);
-          },
-        );
-      } catch (error) {
-        if (!cancelled) setReady(false);
-        console.warn("Folio could not initialize WebGL.", error);
-      }
-    });
-
-    function updateMotion() {
-      if (reducedMotion.matches) {
-        scene.current?.dispose();
-        scene.current = undefined;
-        setReady(false);
-        setPlaying(true);
-      } else {
-        observer.observe(element);
-      }
-    }
-
-    observer.observe(element);
-    reducedMotion.addEventListener("change", updateMotion);
-    return () => {
-      cancelled = true;
-      observer.disconnect();
-      reducedMotion.removeEventListener("change", updateMotion);
-      scene.current?.dispose();
-      scene.current = undefined;
-    };
-  }, []);
+export function FolioShowcase({
+  projects,
+  onSelect,
+}: {
+  projects: Project[];
+  onSelect: (project: Project) => void;
+}) {
+  const [active, setActive] = useState<number | null>(null);
 
   return (
-    <article ref={stage} className="folio-stage" aria-labelledby="folio-title" data-playing={ready}>
-      <header className="folio-header">
-        <div className="folio-imprint">
-          <span className="folio-mark" aria-hidden="true">
-            <BookOpen size={17} strokeWidth={1.5} />
-          </span>
-          <span>Independent press &amp; bookshop</span>
-        </div>
-        <a className="folio-link" href="#work-projects">
-          More projects <ArrowDown size={14} aria-hidden="true" />
-        </a>
-      </header>
-
-      <h3 id="folio-title" className="folio-title">
-        Folio
-      </h3>
-      <p className="folio-caption">An interactive bookshop concept</p>
-
-      <div className="folio-books" aria-hidden="true" hidden={ready}>
-        {covers.slice(0, 14).map((cover, index) => (
-          <span
-            key={index}
-            style={{
-              backgroundImage: `url("${sheetImages[cover.sheetIndex]}")`,
-              backgroundSize: `${(100 * sheetWidth) / cover.width}% ${(100 * sheetHeight) / cover.height}%`,
-              backgroundPosition: `${(100 * cover.x) / (sheetWidth - cover.width)}% ${(100 * cover.y) / (sheetHeight - cover.height)}%`,
-              right: `calc(var(--book-step) * ${index} - var(--book-peek))`,
-              bottom: `calc(var(--book-rise) * ${index} - var(--book-base))`,
-              zIndex: 14 - index,
-              borderLeftColor: cover.color,
-            }}
-          />
-        ))}
+    <div className="folio-stage">
+      <p className="folio-eyebrow">Selected Work</p>
+      <h2 className="folio-title">Projects</h2>
+      <p className="folio-caption">Open a book. Explore a project.</p>
+      <div className="folio-books" onPointerLeave={() => setActive(null)}>
+        {projects.map((project, index) => {
+          const distance = active === null ? Infinity : Math.abs(active - index);
+          const lift = distance === 0 ? 1 : distance === 1 ? 0.22 : 0;
+          return (
+            <button
+              key={project.id}
+              type="button"
+              className="folio-book"
+              aria-label={`Open ${project.name} case study`}
+              aria-haspopup="dialog"
+              onPointerEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+              onBlur={() => setActive(null)}
+              onClick={() => onSelect(project)}
+              style={
+                {
+                  "--lift": lift,
+                  "--index": index,
+                  "--book-color": ["#344b39", "#382e28", "#244957", "#51483e"][index % 4],
+                } as CSSProperties
+              }
+            >
+              <span className="folio-book-pages" aria-hidden="true" />
+              <span className="folio-book-spine" aria-hidden="true">
+                {project.name}
+              </span>
+              <span className="folio-book-cover">
+                <img src={project.image} alt="" loading="lazy" width={1200} height={800} />
+                <span className="folio-book-label">
+                  <span className="folio-book-category">{project.category}</span>
+                  <span className="folio-book-name">{project.name}</span>
+                  <span className="folio-book-action">View project ↗</span>
+                </span>
+              </span>
+            </button>
+          );
+        })}
       </div>
-      <canvas ref={canvas} className="folio-canvas" hidden={!ready} aria-hidden="true" />
-      {ready && (
-        <button
-          type="button"
-          className="folio-motion"
-          onClick={() => {
-            scene.current?.setPlaying(!playing);
-            setPlaying(!playing);
-          }}
-        >
-          {playing ? "Pause animation" : "Play animation"}
-        </button>
-      )}
-    </article>
+    </div>
   );
 }
