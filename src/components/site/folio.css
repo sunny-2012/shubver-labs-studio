@@ -1,0 +1,190 @@
+@font-face {
+  font-family: "Libre Caslon Display";
+  src: url("../../assets/folio/libre-caslon-display.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.folio-stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  height: clamp(29rem, 58vw, 46rem);
+  overflow: hidden;
+  margin-top: 3rem;
+  border: 1px solid rgb(255 255 255 / 11%);
+  border-radius: 1.5rem;
+  background: #000;
+  color: #fff;
+  font-family: Inter, sans-serif;
+}
+
+.folio-header {
+  position: absolute;
+  z-index: 3;
+  inset: 1.5rem 2rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.folio-imprint,
+.folio-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.folio-mark {
+  display: grid;
+  width: 2rem;
+  height: 2.2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.35rem;
+  background: #b8a58a;
+  color: #16120d;
+}
+
+.folio-link {
+  flex: 0 0 auto;
+  border-radius: 0.35rem;
+  background: #fff;
+  color: #16120d;
+  padding: 0.52rem 0.7rem;
+  transition: transform 160ms ease;
+}
+
+.folio-link:hover {
+  transform: translateY(-1px);
+}
+
+.folio-title {
+  position: absolute;
+  z-index: 0;
+  inset: 6% 0 auto;
+  color: white;
+  font:
+    400 min(29cqw, 19rem) / 1 "Libre Caslon Display",
+    Georgia,
+    serif;
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+
+.folio-caption {
+  position: absolute;
+  z-index: 0;
+  inset: 47% 1rem auto;
+  color: rgb(255 255 255 / 75%);
+  text-align: center;
+  font-size: clamp(0.72rem, 1.2cqw, 0.95rem);
+}
+
+.folio-books,
+.folio-canvas {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.folio-books {
+  --book-width: clamp(8rem, 22cqw, 17rem);
+  --book-step: clamp(2.1rem, 8.5cqw, 6.5rem);
+  --book-rise: 0.35rem;
+  --book-peek: 2cqw;
+  --book-base: clamp(3rem, 8cqw, 6rem);
+}
+
+.folio-books span {
+  position: absolute;
+  width: var(--book-width);
+  aspect-ratio: 2 / 3;
+  transform: perspective(75rem) rotateY(-22deg) rotateX(9deg) skewY(4deg);
+  border-left: 0.45rem solid;
+  border-top: 0.25rem double #bfb5a2;
+  border-radius: 0.2rem;
+  background-color: #24211d;
+  background-repeat: no-repeat;
+  box-shadow: -0.4rem 0.15rem 1rem rgb(0 0 0 / 55%);
+}
+
+.folio-motion {
+  position: absolute;
+  z-index: 2;
+  bottom: 1rem;
+  right: 1rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 0.35rem;
+  background: rgb(0 0 0 / 85%);
+  padding: 0.45rem 0.65rem;
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+.folio-motion:focus-visible,
+.folio-link:focus-visible {
+  outline: 2px solid #e9cda7;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .folio-stage {
+    height: clamp(26rem, 105vw, 36rem);
+  }
+
+  .folio-header {
+    inset: 1rem 0.85rem auto;
+    font-size: 0.68rem;
+  }
+
+  .folio-title {
+    inset-block-start: 12%;
+    font-size: 39cqw;
+  }
+
+  .folio-caption {
+    inset-block-start: 43%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folio-motion {
+    display: none;
+  }
+
+  .folio-link {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folio-stage[data-playing="true"] .folio-title {
+    animation: folio-wordmark 1400ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .folio-stage[data-playing="true"] .folio-caption {
+    animation: folio-wordmark 900ms 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes folio-wordmark {
+    from {
+      opacity: 0;
+      transform: translateY(0.8rem);
+      filter: blur(12px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+  }
+}

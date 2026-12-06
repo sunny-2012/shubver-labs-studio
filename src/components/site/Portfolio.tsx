@@ -2,6 +2,7 @@ import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { FILTERS, PROJECTS, type FilterId, type Project } from "./portfolio-data";
 import { CaseStudyDialog } from "./CaseStudyDialog";
+import { FolioShowcase } from "./FolioShowcase";
 import { Reveal } from "./Reveal";
 
 export function Portfolio() {
@@ -30,7 +31,9 @@ export function Portfolio() {
           come together to create meaningful digital experiences.
         </p>
 
-        <div className="mt-10 flex flex-wrap gap-2.5">
+        <FolioShowcase />
+
+        <div id="work-projects" className="mt-10 flex scroll-mt-24 flex-wrap gap-2.5">
           {FILTERS.map((f) => {
             const isActive = active === f.id;
             return (
