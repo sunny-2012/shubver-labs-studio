@@ -3,6 +3,7 @@ import propsImage from "@/assets/about/props.webp";
 import "./about-studio.css";
 import { Quote } from "lucide-react";
 import { useReveal } from "@/hooks/use-reveal";
+import { AboutDragon } from "./AboutDragon";
 import { FounderPortrait } from "./FounderPortrait";
 
 const BADGES = ["Business Focused", "Personalized Solutions", "Continuous Learning"];
@@ -102,6 +103,7 @@ export function About() {
       <div className="studio-content">
         <div className={`reveal reveal-delay-1 ${visible ? "is-visible" : ""}`}>
           <h2 className="studio-heading">About ShubVer Labs</h2>
+          <AboutDragon />
           <h3 className="studio-mission">
             Helping Local Businesses Build a <span>Stronger Digital Presence.</span>
           </h3>

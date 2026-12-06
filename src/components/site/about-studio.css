@@ -197,3 +197,31 @@
     justify-content: center;
   }
 }
+
+.studio-dragon {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 440px);
+  margin: -1rem auto 0;
+  aspect-ratio: 1920 / 2160;
+  pointer-events: none;
+}
+.studio-dragon img {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+}
+@media (max-width: 600px) {
+  .studio-dragon {
+    width: min(82%, 300px);
+    margin-top: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-dragon img {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
