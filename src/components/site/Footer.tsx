@@ -78,7 +78,15 @@ export function Footer() {
       <div className="meadow-content">
         <div className="meadow-brand">
           <a className="meadow-logo" href="#home" aria-label="Shubver Labs home">
-            <span className="meadow-mark" aria-hidden="true" /> Shubver Labs
+            <img
+              className="meadow-mark"
+              src="/shubver%20favicon.png"
+              alt=""
+              aria-hidden="true"
+              width={30}
+              height={30}
+            />{" "}
+            Shubver Labs
           </a>
           <p className="meadow-quote">“We understand businesses before we build websites.”</p>
           <p className="meadow-location">

@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Dialog,
   DialogContent,
@@ -21,14 +21,24 @@ const NAV_LINKS = [
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [hovered, setHovered] = useState<number | null>(null);
-  const [expanded, setExpanded] = useState(false);
+  const header = useRef<HTMLElement>(null);
   useEffect(() => {
     const hero = document.getElementById("home");
     if (!hero) return;
     let frame = 0;
     const update = () => {
       frame = 0;
-      setExpanded(hero.getBoundingClientRect().bottom <= 80);
+      const rect = hero.getBoundingClientRect();
+      const progress = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - 80)));
+      const viewportWidth = document.documentElement.clientWidth;
+      const mobile = viewportWidth <= 900;
+      const initialWidth = viewportWidth / 2 - (mobile ? 18 : 24);
+      const fullWidth = viewportWidth - (mobile ? 24 : 36);
+      header.current?.style.setProperty(
+        "--nav-width",
+        `${initialWidth + (fullWidth - initialWidth) * progress}px`,
+      );
+      header.current?.style.setProperty("--nav-radius", `${22 - progress * 4}px`);
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -46,7 +56,7 @@ export function Navbar() {
     };
   }, []);
   return (
-    <header className="panel-header" data-expanded={expanded}>
+    <header ref={header} className="panel-header">
       <nav className="panel-desktop" aria-label="Main navigation">
         <div
           className="panel-links"
