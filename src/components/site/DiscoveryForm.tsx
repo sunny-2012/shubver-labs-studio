@@ -1,6 +1,11 @@
 import { useId, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, Loader2, Send } from "lucide-react";
 
+import {
+  DISCOVERY_DETAIL_MAX,
+  DISCOVERY_MESSAGE_MAX,
+  validateDiscoveryDetails,
+} from "@/lib/discovery-validation";
 import { supabasePublic } from "@/integrations/supabase/public-client";
 
 
@@ -130,14 +135,16 @@ export function DiscoveryForm() {
     setError(null);
   };
 
-  const canAdvance = () => {
-    if (current.optional) return true;
-    if (current.kind === "details") {
-      return DETAIL_FIELDS.filter((f) => f.required).every((f) =>
-        (details[f.id] ?? "").trim(),
-      );
+  const validationError = (): string | null => {
+    if (current.kind === "details") return validateDiscoveryDetails(details);
+    const answer = (answers[current.id] ?? "").trim();
+    if (current.kind === "textarea") {
+      if (!answer) return "Please tell us a little about your business.";
+      if (answer.length > DISCOVERY_MESSAGE_MAX) return "Please shorten your message.";
+      return null;
     }
-    return Boolean((answers[current.id] ?? "").trim());
+    if (!answer && current.optional) return null;
+    return current.options?.includes(answer) ? null : "Please choose an option to continue.";
   };
 
   const submit = async () => {
@@ -147,7 +154,7 @@ export function DiscoveryForm() {
       has_website: answers.hasWebsite ?? null,
       primary_goal: answers.goal ?? null,
       timeline: answers.timeline ?? null,
-      message: answers.story ?? null,
+      message: answers.story?.trim() ?? null,
       budget: answers.budget ?? null,
       referral_source: answers.source ?? null,
       full_name: details.fullName?.trim() ?? null,
@@ -156,39 +163,27 @@ export function DiscoveryForm() {
       phone: details.phone?.trim() ?? null,
       whatsapp: details.whatsapp?.trim() || null,
     };
-    console.info("[DiscoveryForm] insert payload", payload);
-
-    const { error: insertError, status } = await supabasePublic
-      .from("business_discovery")
-      .insert([payload]);
-    setSubmitting(false);
-
-    if (insertError) {
-      console.error("[DiscoveryForm] supabase error", {
-        status,
-        code: insertError.code,
-        message: insertError.message,
-        details: insertError.details,
-        hint: insertError.hint,
-        raw: insertError,
-      });
-      setError(
-        `We couldn't send your details just now (${insertError.code ?? status}). Please try again in a moment.`,
-      );
-      return;
+    try {
+      const { error: insertError } = await supabasePublic
+        .from("business_discovery")
+        .insert([payload]);
+      if (insertError) {
+        setError("We couldn't send your details just now. Please try again in a moment.");
+        return;
+      }
+      setSubmitted(true);
+    } catch {
+      setError("We couldn't send your details just now. Please try again in a moment.");
+    } finally {
+      setSubmitting(false);
     }
-
-    setSubmitted(true);
   };
 
   const next = () => {
     if (submitting) return;
-    if (!canAdvance()) {
-      setError(
-        current.kind === "details"
-          ? "Please complete the required fields."
-          : "Please choose an option to continue.",
-      );
+    const issue = validationError();
+    if (issue) {
+      setError(issue);
       return;
     }
     setError(null);
@@ -299,6 +294,7 @@ export function DiscoveryForm() {
               <textarea
                 id={`${uid}-story`}
                 rows={7}
+                maxLength={DISCOVERY_MESSAGE_MAX}
                 value={answers.story ?? ""}
                 onChange={(e) => setAnswer(e.target.value)}
                 placeholder="Tell us about your business, your customers, your goals, and anything you'd like us to know."
@@ -325,7 +321,7 @@ export function DiscoveryForm() {
                     type={f.type}
                     required={f.required}
                     autoComplete={f.autoComplete}
-                    maxLength={120}
+                    maxLength={DISCOVERY_DETAIL_MAX}
                     value={details[f.id] ?? ""}
                     onChange={(e) => {
                       setDetails((d) => ({ ...d, [f.id]: e.target.value }));

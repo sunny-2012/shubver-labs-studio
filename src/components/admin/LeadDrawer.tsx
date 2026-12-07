@@ -53,8 +53,7 @@ export function LeadDrawer({ lead, onClose, onUpdated, onDeleted }: Props) {
       .maybeSingle();
     setSaving(false);
     if (error) {
-      console.error("[CRM] notes update failed", error);
-      toast.error("Couldn't save notes", { description: error.message });
+      toast.error("Couldn't save notes");
       return;
     }
     setSaved(true);
@@ -69,8 +68,7 @@ export function LeadDrawer({ lead, onClose, onUpdated, onDeleted }: Props) {
       .eq("id", lead.id);
     setDeleting(false);
     if (error) {
-      console.error("[CRM] delete failed", error);
-      toast.error("Couldn't delete lead", { description: error.message });
+      toast.error("Couldn't delete lead");
       return;
     }
     toast.success("Lead deleted");
@@ -79,10 +77,8 @@ export function LeadDrawer({ lead, onClose, onUpdated, onDeleted }: Props) {
 
   const changeStatus = async (status: string) => {
     const authResult = await supabase.auth.getUser();
-    console.info("[CRM] auth.getUser() before status update", authResult);
 
     if (authResult.error || !authResult.data.user) {
-      console.error("[CRM] status update authentication failed", authResult.error);
       toast.error("Your session has expired", { description: "Sign in again to update this lead." });
       return;
     }
@@ -92,8 +88,7 @@ export function LeadDrawer({ lead, onClose, onUpdated, onDeleted }: Props) {
       .update({ status })
       .eq("id", lead.id);
     if (error) {
-      console.error("[CRM] status update failed", error);
-      toast.error("Couldn't update status", { description: error.message });
+      toast.error("Couldn't update status");
       return;
     }
     onUpdated({ ...lead, status });

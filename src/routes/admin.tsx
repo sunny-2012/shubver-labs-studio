@@ -66,7 +66,7 @@ function AdminPage() {
       .order("created_at", { ascending: false });
     setLoading(false);
     if (fetchError) {
-      setError(fetchError.message);
+      setError("Couldn’t load leads. Please try refreshing.");
       return;
     }
     setLeads(data ?? []);
@@ -129,8 +129,7 @@ function AdminPage() {
     setDeletingId(null);
     setConfirmingId(null);
     if (deleteError) {
-      console.error("[CRM] delete failed", deleteError);
-      toast.error("Couldn't delete lead", { description: deleteError.message });
+      toast.error("Couldn't delete lead");
       return;
     }
     toast.success("Lead deleted");
@@ -140,10 +139,8 @@ function AdminPage() {
   const changeStatus = async (lead: BusinessDiscoveryRow, status: string) => {
     const previous = lead.status;
     const authResult = await supabase.auth.getUser();
-    console.info("[CRM] auth.getUser() before status update", authResult);
 
     if (authResult.error || !authResult.data.user) {
-      console.error("[CRM] status update authentication failed", authResult.error);
       toast.error("Your session has expired", { description: "Sign in again to update this lead." });
       updateLead({ ...lead, status: previous });
       navigate({ to: "/login", replace: true });
@@ -156,8 +153,7 @@ function AdminPage() {
       .eq("id", lead.id);
 
     if (updateError) {
-      console.error("[CRM] status update failed", updateError);
-      toast.error("Couldn't update status", { description: updateError.message });
+      toast.error("Couldn't update status");
       updateLead({ ...lead, status: previous });
       return;
     }

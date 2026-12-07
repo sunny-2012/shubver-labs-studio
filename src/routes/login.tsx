@@ -43,7 +43,7 @@ function LoginPage() {
     });
     setLoading(false);
     if (signInError) {
-      setError(signInError.message);
+      setError("Couldn’t sign in. Check your details and try again.");
       return;
     }
     navigate({ to: "/admin", replace: true });
