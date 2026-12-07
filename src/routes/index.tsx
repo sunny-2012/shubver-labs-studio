@@ -10,7 +10,6 @@ import { Transparency } from "@/components/site/Transparency";
 import { FAQ, FAQS } from "@/components/site/FAQ";
 import { Contact } from "@/components/site/Contact";
 import { Footer } from "@/components/site/Footer";
-import { ScrollProgress } from "@/components/site/ScrollProgress";
 import { LoadingScreen } from "@/components/site/LoadingScreen";
 
 const SITE_URL = "https://shubver-labs-studio.lovable.app";
@@ -99,7 +98,6 @@ function Index() {
   return (
     <>
       <LoadingScreen />
-      <ScrollProgress />
       <Navbar />
       <main id="main" className="min-h-dvh bg-background text-foreground">
         <Hero />

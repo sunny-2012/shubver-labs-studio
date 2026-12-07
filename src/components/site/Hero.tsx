@@ -37,6 +37,15 @@ export function Hero() {
 
   return (
     <section id="home" className="orbit-hero" data-layout={grid ? "grid" : "orbit"}>
+      <a className="hero-original-logo" href="#home" aria-label="Shubver Labs home">
+        <img
+          src="/shubver%20labs%20logo.png"
+          alt="Shubver Labs"
+          width={1774}
+          height={887}
+          fetchPriority="high"
+        />
+      </a>
       <div ref={stage} className="hero-orbit-stage" aria-label="Explore websites by business niche">
         {books.map((book, index) => (
           <button

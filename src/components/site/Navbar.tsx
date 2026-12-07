@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import {
   Dialog,
   DialogContent,
@@ -20,6 +20,7 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState<number | null>(null);
   const [expanded, setExpanded] = useState(false);
   useEffect(() => {
     const hero = document.getElementById("home");
@@ -47,15 +48,38 @@ export function Navbar() {
   return (
     <header className="panel-header" data-expanded={expanded}>
       <nav className="panel-desktop" aria-label="Main navigation">
-        <div className="panel-links">
-          {NAV_LINKS.map(({ label, href }) => (
-            <a key={label} href={href}>
-              {label}
-            </a>
-          ))}
-          <a className="panel-talk" href="#contact">
-            Let's Talk <span aria-hidden="true">↗</span>
-          </a>
+        <div
+          className="panel-links"
+          onPointerLeave={() => setHovered(null)}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHovered(null);
+          }}
+        >
+          {[...NAV_LINKS, { label: "Let's Talk", href: "#contact" }].map(
+            ({ label, href }, index) => (
+              <a
+                key={label}
+                href={href}
+                className={index === NAV_LINKS.length ? "panel-talk" : undefined}
+                data-active={hovered === index}
+                style={
+                  {
+                    "--neighbor-shift":
+                      hovered === null || hovered === index
+                        ? "0px"
+                        : index < hovered
+                          ? "-4px"
+                          : "4px",
+                  } as CSSProperties
+                }
+                onPointerEnter={() => setHovered(index)}
+                onFocus={() => setHovered(index)}
+              >
+                <span>{label}</span>
+                {index === NAV_LINKS.length && <span aria-hidden="true">↗</span>}
+              </a>
+            ),
+          )}
         </div>
       </nav>
       <Dialog open={open} onOpenChange={setOpen}>
