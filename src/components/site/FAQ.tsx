@@ -4,6 +4,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { SkyTear } from "./SkyTear";
+import "./sky-sections.css";
 import { Reveal } from "./Reveal";
 
 export const FAQS = [
@@ -39,18 +41,17 @@ export const FAQS = [
 
 export function FAQ() {
   return (
-    <section id="faq" className="relative border-t border-white/5 py-28 lg:py-32">
+    <section id="faq" className="sky-section sky-faq">
+      <SkyTear />
       <div className="container-page grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
-          <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary/80">
-            FAQ
-          </p>
+          <p className="text-xs font-medium uppercase tracking-[0.2em] text-primary/80">FAQ</p>
           <h2 className="mt-4 text-4xl leading-[1.05] tracking-tight md:text-5xl">
             Questions, <span className="italic text-primary">answered.</span>
           </h2>
           <p className="mt-6 max-w-md text-base leading-relaxed text-foreground/65">
-            Clear expectations from the very first conversation. If something
-            isn't covered here, ask us directly.
+            Clear expectations from the very first conversation. If something isn't covered here,
+            ask us directly.
           </p>
         </Reveal>
 

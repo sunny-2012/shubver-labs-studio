@@ -1,0 +1,196 @@
+@font-face {
+  font-family: "Newsreader";
+  src: url("../../assets/sky/newsreader.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+.sky-section {
+  --foreground: #14161c;
+  --primary: #2b8bf2;
+  --primary-foreground: #fff;
+  --background: #fff;
+  position: relative;
+  isolation: isolate;
+  background: #fff;
+  color: #14161c;
+  padding: clamp(4rem, 8vw, 8rem) 0;
+  border: 6px solid #fff;
+  overflow: clip;
+}
+.sky-section h2 {
+  font-size: clamp(2.4rem, 4.7vw, 4.3rem);
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.sky-section h2 span {
+  color: inherit;
+  font-style: normal;
+}
+.sky-section .container-page {
+  min-width: 0;
+}
+.sky-section .container-page > * {
+  min-width: 0;
+}
+.sky-reasons-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: stretch;
+  gap: 4rem;
+  margin-top: 3rem;
+}
+.sky-reasons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+.sky-reasons article {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #e6e7ea;
+  border-radius: 0;
+  padding: 1.5rem 0;
+  box-shadow: none;
+}
+.sky-reasons article > div {
+  border: 0;
+  background: #edf5ff;
+  border-radius: 0;
+  color: #2b8bf2;
+}
+.sky-reasons h3 {
+  font-family: Inter, sans-serif;
+  font-size: 1rem;
+}
+.sky-statues {
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  object-fit: cover;
+}
+.sky-art {
+  position: relative;
+  width: 100%;
+  height: clamp(280px, 35vw, 480px);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+.sky-art canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+.sky-hand {
+  position: absolute;
+  pointer-events: none;
+  width: min(32%, 260px);
+  top: 43%;
+  left: 43%;
+  filter: drop-shadow(4px 8px 5px #0005);
+}
+.sky-faq {
+  padding-top: 0;
+}
+.sky-faq > .container-page {
+  padding-top: clamp(3rem, 7vw, 7rem);
+}
+.sky-faq [data-slot="accordion-item"] {
+  border-color: #e6e7ea;
+}
+.sky-faq button {
+  color: #14161c;
+}
+.sky-contact {
+  padding-top: 0;
+}
+.sky-contact > .container-page {
+  padding-top: 4rem;
+}
+.sky-contact form,
+.sky-contact .glass-card {
+  background: #fff;
+  border: 1px solid #e6e7ea;
+  border-radius: 0;
+  box-shadow: 0 12px 50px #14161c08;
+}
+.sky-contact input,
+.sky-contact textarea {
+  background: #f7f9fc;
+  border-color: #dce2e9;
+  border-radius: 0;
+  min-width: 0;
+}
+.sky-contact button {
+  border-radius: 0;
+  border-color: #dce2e9;
+}
+.sky-contact button[aria-checked="true"] {
+  background: #eaf3ff;
+  color: #1466c0;
+  border-color: #2b8bf2;
+}
+.sky-contact fieldset {
+  min-width: 0;
+}
+.sky-contact legend {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.sky-contact form > div:first-child > div {
+  background: #e6e7ea;
+}
+@media (max-width: 859px) {
+  .sky-reasons-layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .sky-statues {
+    grid-row: 1;
+    max-height: 400px;
+    min-height: 260px;
+  }
+}
+@media (max-width: 479px) {
+  .sky-reasons {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+  .sky-section {
+    border-width: 4px;
+  }
+  .sky-section .container-page {
+    padding-inline: 1.1rem;
+  }
+  .sky-contact form {
+    padding: 1.2rem;
+  }
+  .sky-contact form button {
+    padding-inline: 1rem;
+    max-width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sky-hand {
+    animation: sky-hand-in 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+  @keyframes sky-hand-in {
+    from {
+      opacity: 0;
+      transform: translateY(-15px);
+    }
+    50% {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+.sky-section h2 {
+  font-family: "Newsreader", Georgia, serif;
+}
