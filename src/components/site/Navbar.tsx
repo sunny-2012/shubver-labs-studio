@@ -37,6 +37,7 @@ export function Navbar() {
   return (
     <>
       <header
+        data-hero-nav={!scrolled && !open ? "true" : undefined}
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled || open ? "glass-nav py-3" : "py-5"
         }`}
