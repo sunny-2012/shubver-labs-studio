@@ -1,0 +1,253 @@
+.meadow-footer {
+  position: relative;
+  min-height: max(720px, 100svh);
+  background: #f1f1ee;
+  color: #0c0c0c;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.meadow-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.meadow-stage video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  transform: translateY(9%);
+}
+.meadow-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #f1f1ee 0%, #f1f1eef5 26%, #f1f1eeb8 44%, #f1f1ee00 70%);
+}
+.meadow-wordmark {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  font-size: 14.7vw;
+  line-height: 0.8;
+  letter-spacing: -0.065em;
+  font-weight: 600;
+  color: #e8eafa66;
+  background: linear-gradient(to bottom, #ffffffc7, #d6daf65c 48%, #ffffff9e);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 -1px 0 #ffffff8c) drop-shadow(0 0 18px #bec8ff73);
+}
+.meadow-fog {
+  position: absolute;
+  inset: auto 0 0;
+  height: 17%;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to top, #e2e3f1 0%, #e2e3f199 30%, #e2e3f100 100%);
+}
+.meadow-content {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 1.25fr 0.8fr;
+  gap: clamp(24px, 4vw, 64px);
+  width: min(100%, 1440px);
+  padding: clamp(50px, 7vw, 100px) clamp(24px, 8vw, 130px) 280px;
+  margin: 0 auto;
+  align-items: start;
+}
+.meadow-content > * {
+  min-width: 0;
+}
+.meadow-logo {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+.meadow-mark {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: linear-gradient(#2b2b2b, #0a0a0a 55%);
+  box-shadow: 0 1px 2px #0004;
+}
+.meadow-mark::after {
+  content: "";
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 14%;
+  height: 19%;
+  border-radius: 99px;
+  background: white;
+}
+.meadow-quote {
+  margin-top: 19px;
+  max-width: 340px;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+}
+.meadow-location {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 18px;
+  color: #6f6f6c;
+  font-size: 13px;
+}
+.meadow-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 38px;
+  margin-top: 20px;
+  padding: 0 18px;
+  border-radius: 7px;
+  background: #0c0c0c;
+  color: white;
+  font-size: 12px;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.meadow-cta:hover {
+  transform: translateY(-1px);
+  background: #262626;
+}
+.meadow-copy {
+  margin-top: 23px;
+  color: #777772;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.meadow-credit {
+  margin-top: 18px;
+  font-size: 12px;
+  max-width: 300px;
+  line-height: 1.6;
+  color: #555550;
+}
+.meadow-column h2 {
+  font:
+    600 16px/1 Inter,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.meadow-column ul {
+  display: grid;
+  gap: 19px;
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.meadow-column a {
+  transition: opacity 0.2s;
+}
+.meadow-column a:hover {
+  opacity: 0.55;
+}
+.meadow-socials ul {
+  margin-top: 0;
+}
+.meadow-socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.meadow-footer a:focus-visible {
+  outline: 2px solid #514c82;
+  outline-offset: 5px;
+}
+@media (max-width: 1023px) {
+  .meadow-content {
+    gap: 24px;
+    padding-inline: 32px;
+    grid-template-columns: 1.5fr 1fr 1.2fr;
+  }
+  .meadow-socials {
+    grid-column: 2 / -1;
+  }
+  .meadow-socials ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+}
+@media (max-width: 767px) {
+  .meadow-footer {
+    min-height: 100svh;
+  }
+  .meadow-content {
+    grid-template-columns: 1fr 1.4fr 1fr;
+    gap: 36px 16px;
+    padding: 40px 20px max(40vw, 190px);
+  }
+  .meadow-brand {
+    grid-column: 1 / -1;
+  }
+  .meadow-quote {
+    font-size: 21px;
+    max-width: 360px;
+  }
+  .meadow-column h2 {
+    font-size: 15px;
+  }
+  .meadow-column ul {
+    gap: 14px;
+    margin-top: 20px;
+    font-size: 12px;
+  }
+  .meadow-socials {
+    grid-column: auto;
+  }
+  .meadow-socials ul {
+    display: grid;
+    margin-top: 0;
+  }
+  .meadow-socials a {
+    gap: 4px;
+  }
+  .meadow-stage::after {
+    background: linear-gradient(to bottom, #f1f1ee 0%, #f1f1eef2 50%, #f1f1eecc 68%, #f1f1ee00 90%);
+  }
+  .meadow-wordmark {
+    bottom: 5vw;
+    font-size: 14.8vw;
+  }
+  .meadow-fog {
+    height: 7%;
+  }
+}
+@media (max-width: 359px) {
+  .meadow-content {
+    grid-template-columns: 1fr 1fr;
+  }
+  .meadow-socials {
+    grid-column: 1 / -1;
+  }
+  .meadow-socials ul {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .meadow-footer a {
+    transition: none;
+  }
+}
