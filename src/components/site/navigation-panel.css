@@ -1,0 +1,132 @@
+.panel-header {
+  position: sticky;
+  top: 10px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  width: calc(100% - 32px);
+  margin: 10px auto -10px;
+  padding: 18px 22px;
+  border: 1px solid #0000000d;
+  border-radius: 16px;
+  background: #fff;
+  color: #080808;
+  box-shadow: 0 6px 30px #0000000d;
+}
+.panel-brand {
+  font:
+    700 clamp(24px, 3.8vw, 56px)/0.95 Inter,
+    sans-serif;
+  letter-spacing: -0.055em;
+  max-width: 38%;
+}
+.panel-desktop {
+  max-width: 65%;
+  padding: 10px;
+  background: #080808;
+  color: #fff;
+  border-radius: 4px;
+}
+.panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.panel-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #303030;
+  padding: 8px 10px;
+  font:
+    500 11px/1.2 Inter,
+    sans-serif;
+  text-transform: uppercase;
+}
+.panel-links a:hover {
+  background: #505050;
+}
+.panel-links .panel-talk {
+  background: #fff;
+  color: #000;
+}
+.panel-desktop p {
+  margin-top: 24px;
+  max-width: 430px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.panel-menu {
+  display: none;
+}
+.panel-header a:focus-visible,
+.panel-header button:focus-visible {
+  outline: 2px solid #8d7236;
+  outline-offset: 3px;
+}
+.panel-mobile-dialog {
+  width: calc(100% - 24px);
+  max-width: 520px;
+  padding: 0;
+  gap: 0;
+  border-radius: 16px;
+  background: #fff;
+  color: #080808;
+  border: 0;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+.panel-mobile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 22px;
+  border-bottom: 1px solid #eee;
+}
+.panel-mobile-top h2 {
+  font:
+    600 20px Inter,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.panel-mobile-top button,
+.panel-menu {
+  background: #080808;
+  color: #fff;
+  padding: 10px 13px;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.panel-mobile-dialog nav {
+  display: grid;
+  padding: 20px;
+}
+.panel-mobile-dialog nav a {
+  padding: 13px 4px;
+  border-bottom: 1px solid #eee;
+  font-size: 18px;
+}
+@media (max-width: 900px) {
+  .panel-header {
+    top: 8px;
+    padding: 18px;
+    width: calc(100% - 20px);
+    gap: 16px;
+  }
+  .panel-brand {
+    font-size: 26px;
+    max-width: 75%;
+  }
+  .panel-desktop {
+    display: none;
+  }
+  .panel-menu {
+    display: block;
+  }
+}
+.panel-mobile-dialog > button {
+  display: none;
+}

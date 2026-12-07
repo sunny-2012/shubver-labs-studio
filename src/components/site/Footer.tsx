@@ -1,7 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import meadowVideo from "@/assets/footer/meadow.mp4";
 import meadowPoster from "@/assets/footer/meadow.webp";
 import "./meadow-footer.css";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Github, Instagram, Linkedin, MapPin, MessageCircle } from "lucide-react";
 
 const NAV = [
@@ -29,6 +30,7 @@ const SOCIALS = [
 ];
 
 export function Footer() {
+  const [service, setService] = useState<string | null>(null);
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const element = video.current!;
@@ -70,13 +72,13 @@ export function Footer() {
         />
       </div>
       <p className="meadow-wordmark" aria-hidden="true">
-        Shubham Labs
+        Shubhver Labs
       </p>
       <div className="meadow-fog" aria-hidden="true" />
       <div className="meadow-content">
         <div className="meadow-brand">
-          <a className="meadow-logo" href="#home" aria-label="Shubham Labs home">
-            <span className="meadow-mark" aria-hidden="true" /> Shubham Labs
+          <a className="meadow-logo" href="#home" aria-label="Shubhver Labs home">
+            <span className="meadow-mark" aria-hidden="true" /> Shubhver Labs
           </a>
           <p className="meadow-quote">“We understand businesses before we build websites.”</p>
           <p className="meadow-location">
@@ -104,7 +106,15 @@ export function Footer() {
           <h2>Services</h2>
           <ul>
             {SERVICES.map((service) => (
-              <li key={service}>{service}</li>
+              <li key={service}>
+                <button
+                  type="button"
+                  className="meadow-service"
+                  onClick={() => setService(service)}
+                >
+                  {service}
+                </button>
+              </li>
             ))}
           </ul>
         </div>
@@ -121,6 +131,12 @@ export function Footer() {
           </ul>
         </nav>
       </div>
+      <Dialog open={service !== null} onOpenChange={(open) => !open && setService(null)}>
+        <DialogContent>
+          <DialogTitle>Coming soon</DialogTitle>
+          <DialogDescription>{service}</DialogDescription>
+        </DialogContent>
+      </Dialog>
     </footer>
   );
 }
