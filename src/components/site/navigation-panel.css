@@ -5,26 +5,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 32px;
+  gap: 20px;
   width: calc(100% - 32px);
   margin: 10px auto -10px;
-  padding: 18px 22px;
+  padding: 10px 16px;
   border: 1px solid #0000000d;
-  border-radius: 16px;
+  border-radius: 10px;
   background: #fff;
   color: #080808;
   box-shadow: 0 6px 30px #0000000d;
 }
 .panel-brand {
   font:
-    700 clamp(24px, 3.8vw, 56px)/0.95 Inter,
+    600 24px/1 Inter,
     sans-serif;
   letter-spacing: -0.055em;
   max-width: 38%;
+  order: 2;
 }
 .panel-desktop {
   max-width: 65%;
-  padding: 10px;
+  padding: 5px;
   background: #080808;
   color: #fff;
   border-radius: 4px;
@@ -112,12 +113,12 @@
 @media (max-width: 900px) {
   .panel-header {
     top: 8px;
-    padding: 18px;
+    padding: 10px 14px;
     width: calc(100% - 20px);
     gap: 16px;
   }
   .panel-brand {
-    font-size: 26px;
+    font-size: 22px;
     max-width: 75%;
   }
   .panel-desktop {

@@ -22,8 +22,8 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   return (
     <header className="panel-header">
-      <a href="#home" className="panel-brand" aria-label="Shubham Labs home">
-        Shubham Labs
+      <a href="#home" className="panel-brand" aria-label="Shubver Labs home">
+        Shubver Labs
       </a>
       <nav className="panel-desktop" aria-label="Main navigation">
         <div className="panel-links">
@@ -36,7 +36,6 @@ export function Navbar() {
             Let's Talk <span aria-hidden="true">↗</span>
           </a>
         </div>
-        <p>We understand businesses before we build websites.</p>
       </nav>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogTrigger asChild>
@@ -46,7 +45,7 @@ export function Navbar() {
         </DialogTrigger>
         <DialogContent className="panel-mobile-dialog">
           <div className="panel-mobile-top">
-            <DialogTitle>Shubham Labs</DialogTitle>
+            <DialogTitle>Shubver Labs</DialogTitle>
             <DialogClose asChild>
               <button type="button">Close</button>
             </DialogClose>
