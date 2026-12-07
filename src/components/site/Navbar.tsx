@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dialog,
   DialogContent,
@@ -20,11 +20,32 @@ const NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  useEffect(() => {
+    const hero = document.getElementById("home");
+    if (!hero) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setExpanded(hero.getBoundingClientRect().bottom <= 80);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    const resize = new ResizeObserver(schedule);
+    resize.observe(hero);
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(frame);
+      resize.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
   return (
-    <header className="panel-header">
-      <a href="#home" className="panel-brand" aria-label="Shubver Labs home">
-        Shubver Labs
-      </a>
+    <header className="panel-header" data-expanded={expanded}>
       <nav className="panel-desktop" aria-label="Main navigation">
         <div className="panel-links">
           {NAV_LINKS.map(({ label, href }) => (
